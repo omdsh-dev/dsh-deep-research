@@ -60,14 +60,14 @@
  */
 
 import { defineTool } from '@deepseek-ai/dsh-tools'
-import type { Context } from 'cordis'
+import type { Context } from '@deepseek-ai/cordis'
 // Type-only: brings the `ctx.workflows` Context augmentation into this program.
 import type { WorkflowMeta } from '@deepseek-ai/dsh-workflow'
 
 export const name = 'dsh-deep-research'
 
 /** Activate once the tool registry and the official workflow service are available. */
-export const inject = ['tools', 'workflows']
+export const inject = ['tools', 'workflowEngine']
 
 /** Plugin config (all optional). */
 export interface Config {
@@ -480,7 +480,7 @@ export function apply(ctx: Context, config: Config = {}) {
       if (synthesizerModel !== undefined) models.synthesizer = synthesizerModel
       if (reviewerModel !== undefined) models.reviewer = reviewerModel
 
-      const run = ctx.workflows.start({
+      const run = ctx.workflowEngine.start({
         script: SCRIPT,
         meta: {
           name: 'deep-research',
